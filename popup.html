@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Match</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header>
+        <div>
+          <p>Work Match</p>
+          <h1>Will this resume fit?</h1>
+        </div>
+        <div class="score">
+          <span id="scoreValue">0</span>
+          <small>%</small>
+        </div>
+      </header>
+
+      <section class="panel">
+        <label for="resumeFile">Upload resume</label>
+        <div class="upload-box">
+          <input id="resumeFile" type="file" accept=".txt,.pdf,image/*" />
+          <div>
+            <strong>PDF, image, or text</strong>
+            <span id="fileName">No file selected</span>
+          </div>
+        </div>
+
+        <label for="resumeText">Resume text</label>
+        <textarea id="resumeText" placeholder="Upload a resume file, or paste your resume here."></textarea>
+        <div class="actions">
+          <button id="saveResume" type="button">Save Resume</button>
+          <button id="analyzePage" type="button">Check This Job Page</button>
+        </div>
+        <p id="statusText" class="status">Upload or paste your resume, open a job page, then check the match.</p>
+      </section>
+
+      <section class="meter" aria-hidden="true">
+        <div id="scoreBar"></div>
+      </section>
+
+      <section class="grid">
+        <article>
+          <h2>Matched</h2>
+          <div id="matchedSkills" class="chips empty">No analysis yet.</div>
+        </article>
+        <article>
+          <h2>Missing</h2>
+          <div id="missingSkills" class="chips empty">No analysis yet.</div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Suggestions</h2>
+        <ul id="insights">
+          <li>Upload or paste your resume, then check an open job page.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Draft Edits</h2>
+        <div id="draftSuggestions" class="draft">Suggestions will appear here.</div>
+      </section>
+    </main>
+
+    <script src="analyzer.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

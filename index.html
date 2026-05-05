@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work Match Resume Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Application overview">
+        <div>
+          <p class="eyebrow">Resume Analyzer</p>
+          <h1>Match your resume to the work you are applying for</h1>
+        </div>
+        <div class="score-card" aria-live="polite">
+          <span id="scoreValue">0</span>
+          <small>match score</small>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form class="input-panel" id="analyzerForm">
+          <label for="resumeText">Your resume</label>
+          <textarea
+            id="resumeText"
+            placeholder="Paste your resume text here..."
+            spellcheck="true"
+          ></textarea>
+
+          <label for="jobText">Work or job description</label>
+          <textarea
+            id="jobText"
+            placeholder="Paste the job description, internship role, freelance work, or project requirements here..."
+            spellcheck="true"
+          ></textarea>
+
+          <div class="actions">
+            <button type="submit">Analyze Match</button>
+            <button type="button" class="secondary" id="loadExample">Load Example</button>
+            <button type="button" class="ghost" id="clearAll">Clear</button>
+          </div>
+        </form>
+
+        <section class="results-panel" aria-label="Analysis results">
+          <div class="meter" aria-hidden="true">
+            <div id="scoreBar"></div>
+          </div>
+
+          <div class="result-grid">
+            <article>
+              <h2>Matched Strengths</h2>
+              <div id="matchedSkills" class="chips empty">Run an analysis to see matches.</div>
+            </article>
+
+            <article>
+              <h2>Missing Keywords</h2>
+              <div id="missingSkills" class="chips empty">Missing role keywords will appear here.</div>
+            </article>
+          </div>
+
+          <article class="wide">
+            <h2>How Efficiently Your Resume Works</h2>
+            <ul id="insights">
+              <li>Add your resume and a job description to get targeted feedback.</li>
+            </ul>
+          </article>
+
+          <article class="wide">
+            <h2>Resume Improvement Draft</h2>
+            <div id="draftSuggestions" class="draft">
+              Your suggested resume edits will appear after analysis.
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="analyzer.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

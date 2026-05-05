@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Work Match Resume Analyzer",
+  "version": "1.0.0",
+  "description": "Analyze the current job page against your resume from a Chrome extension popup.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "Analyze resume match",
+    "default_popup": "popup.html"
+  }
+}
